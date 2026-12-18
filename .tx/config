@@ -1,12 +1,12 @@
 [main]
 host = https://www.transifex.com
 
-[o:hitobito:p:hitobito_skv:r:models-skv]
+[o:hitobito:p:hitobito_skv:r:f1d92a3bb40979b2f449c225cd9858f7]
 file_filter = config/locales/models.skv.<lang>.yml
 source_file = config/locales/models.skv.de.yml
 source_lang = de
 
-[o:hitobito:p:hitobito_skv:r:views-skv]
+[o:hitobito:p:hitobito_skv:r:6d319123304b9c9e624242dd8a6311b3]
 file_filter = config/locales/views.skv.<lang>.yml
 source_file = config/locales/views.skv.de.yml
 source_lang = de
