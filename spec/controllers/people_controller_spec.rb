@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-#  Copyright (c) 2022, Swiss Canoe. This file is part of
+#  Copyright (c) 2022-2026, Swiss Canoe. This file is part of
 #  hitobito_skv and licensed under the Affero General Public License version 3
 #  or later. See the COPYING file at the top-level directory or at
 #  https://github.com/hitobito/hitobito_skv.
@@ -67,6 +67,44 @@ describe PeopleController do
         it { is_expected.to have_content 'Dokumente' }
         it { is_expected.not_to have_content 'Mitgliederausweis' }
         it { is_expected.to have_content 'Paddle Level Card' }
+      end
+    end
+
+    context 'membership number' do
+      render_views
+
+      let(:dom) { Capybara::Node::Simple.new(response.body) }
+
+      before do
+        sign_in(top_leader)
+        get :show, params: { group_id: bern_member.groups.first.id, id: bern_member.id }
+      end
+
+      it 'shows the person id formatted as membership number' do
+        expect(dom).to have_css('dt', exact_text: 'Mitgliedernummer', count: 1)
+        expect(dom).to have_xpath("//dt[text()='Mitgliedernummer']/following-sibling::dd",
+                                  exact_text: bern_member.membership_number)
+      end
+
+      it 'does not show the person number' do
+        expect(dom).not_to have_css('dt', exact_text: 'Personennummer')
+      end
+    end
+
+    context 'passes' do
+      render_views
+
+      let(:dom) { Capybara::Node::Simple.new(response.body) }
+
+      before do
+        sign_in(top_leader)
+        Fabricate(:pass, person: bern_member, pass_definition: pass_definitions(:skv_membership))
+        get :show, params: { group_id: bern_member.groups.first.id, id: bern_member.id }
+      end
+
+      it 'does not show the passes aside' do
+        expect(dom).not_to have_css('section.passes')
+        expect(dom).not_to have_css('h2', exact_text: 'Pässe')
       end
     end
   end
